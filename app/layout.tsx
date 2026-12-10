@@ -1,10 +1,13 @@
 import { Analytics } from '@vercel/analytics/next'
+import { Vazirmatn } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
+const vazirmatn = Vazirmatn({ subsets: ['arabic'], variable: '--font-vazirmatn', display: 'swap' })
+
 export const metadata: Metadata = {
-  title: 'Reachable — Signal-led outbound',
-  description: 'Find buying signals, write relevant first lines, and turn cold emails into real replies.',
+  title: 'Reachable — ایمیل‌های هدفمند و فروش هوشمند',
+  description: 'سیگنال‌های خرید را پیدا کنید، پیام‌های شخصی‌سازی‌شده بنویسید و پاسخ‌های واقعی دریافت کنید.',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -39,8 +42,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="bg-background">
-      <body className="antialiased">
+    <html lang="fa" dir="rtl" className={`bg-background ${vazirmatn.variable}`}>
+      <body className={`${vazirmatn.className} antialiased`}>
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

@@ -10,22 +10,21 @@ import { animate, stagger } from "motion";
 const ASSET = (id: string) => `https://wbarljqnwyapytycfglm.supabase.co/storage/v1/object/public/canvas_assets/c5b084d7-d978-4942-8775-19c92226e9c1/${id}.svg`;
 const LOGO = ASSET("7be04170-e14f-416c-860b-0a96c13fb164");
 const MARK = ASSET("409b2de1-6b00-4a67-bb3c-1c822ec6ce82");
-const PEEPS = ["381d6479-f5b5-49ca-82f3-474c87c62996", "9df39fca-20db-4273-bf7e-488d04a13321", "3c8ee64a-67b3-4a2c-84d5-c665c725e7c5", "3ccafa92-f479-4885-a6fb-0af92993b7f6", "735686b6-9bd5-4ab1-9fe6-59c50b5e2eb0", "3f775475-8920-4f55-b7c1-16bf192a0b1f", "b56ceaf5-7fb3-40a2-bb1a-d41c547c71ca", "4bd0452d-b321-4488-b57a-0c52dc73ceb1", "5d3553c5-a46f-4238-bcb5-02ff60b0f907", "6669baf9-e6d8-476b-abd4-e3d52517aee8", "2a2fffcb-9e4e-4610-a2ec-c2c334e29001", "742a5c0b-c77f-4ab3-96eb-dbca387f5ff8", "da0b3073-d6fd-46d2-a1f6-747fbfedf2b1", "d9738cd5-9685-47c4-9eab-e004c4d83776", "706557e0-8408-4b07-bcab-2968cf4c493e", "45a054f3-181d-4746-983d-12be5078e2f0", "38ab3806-883c-4868-9198-a1db96941d06", "6a165ed6-e6e5-4695-9aff-bd2cd51c4b1e", "c5d7e55b-3899-4297-8632-a5f6a186ac05", "25b3470e-e046-42f5-9b36-591d37e72d28"].map(ASSET);
+const PEEPS = Array.from({ length: 20 }, (_, index) => `/characters/iranian-${String(index + 1).padStart(2, "0")}.webp`);
 
 export type Reach = { tag: string; tc: "caution" | "route" | "plain"; signal: string; lab: string; line: string; rtag: string; rc: "caution" | "route" | "plain"; reply: string };
 
 const DEFAULT_DATA: Reach[] = [
-  { tag: "Hiring", tc: "caution", signal: "Linear is hiring 4 Account Executives", lab: "AI · First line", line: "Saw you’re adding four AEs this quarter —", rtag: "Interested", rc: "route", reply: "Timing is good — can you do Thursday at 2pm?" },
-  { tag: "Visitor", tc: "route", signal: "Someone from Ramp viewed /pricing 3×", lab: "AI · First line", line: "Noticed the team has been comparing plans —", rtag: "Question", rc: "plain", reply: "What does pricing look like for 3 seats?" },
-  { tag: "Funding", tc: "caution", signal: "Attio raised a $52M Series B", lab: "AI · Why now", line: "Fresh Series B, first SDRs", rtag: "Referral", rc: "caution", reply: "Please reach out to our Head of Growth" },
-  { tag: "Hiring", tc: "caution", signal: "Figma is hiring 24 Account Executives", lab: "Step 1 · Email", line: "Figma’s new AEs", rtag: "Interested", rc: "route", reply: "Can we do a demo next Tuesday?" },
+  { tag: "استخدام نیرو", tc: "caution", signal: "شرکت Linear به‌دنبال جذب ۴ مدیر فروش است", lab: "هوش مصنوعی · شروع پیام", line: "متوجه شدم این فصل چهار مدیر فروش جدید جذب می‌کنید —", rtag: "علاقه‌مند", rc: "route", reply: "زمان‌بندی عالی است؛ پنج‌شنبه ساعت ۲ مناسب است؟" },
+  { tag: "بازدید از سایت", tc: "route", signal: "یک نفر از شرکت Ramp سه بار صفحهٔ قیمت را دیده", lab: "هوش مصنوعی · شروع پیام", line: "به‌نظر می‌رسد تیم شما در حال مقایسهٔ پلن‌هاست —", rtag: "پرسش", rc: "plain", reply: "هزینهٔ سه حساب کاربری چقدر می‌شود؟" },
+  { tag: "جذب سرمایه", tc: "caution", signal: "شرکت Attio دور سرمایه‌گذاری ۵۲ میلیون دلاری بست", lab: "هوش مصنوعی · چرا حالا؟", line: "جذب سرمایهٔ تازه و شروع استخدام تیم فروش", rtag: "ارجاع", rc: "caution", reply: "لطفاً با مدیر رشد ما در ارتباط باشید" },
+  { tag: "استخدام نیرو", tc: "caution", signal: "شرکت Figma به‌دنبال جذب ۲۴ مدیر فروش است", lab: "مرحلهٔ ۱ · ایمیل", line: "مدیران فروش تازهٔ Figma", rtag: "علاقه‌مند", rc: "route", reply: "سه‌شنبهٔ آینده برای نمایش محصول وقت دارید؟" },
 ];
 
 const CSS = `
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&display=swap');
 .rch{--base:#f5f9f4;--c1:#b5d98c;--c2:#8cc5a6;--c3:#c6e4f1;--c4:#eef5e2;--ac:46,125,91;--route2:#256b4c;--tint:#e6f1eb;--rline:#cfe4d8;--route:rgb(var(--ac));--panel:#fff;--ink:#37352f;--ink2:#504e49;--muted:#6b6a65}
 .rch,.rch *{box-sizing:border-box}
-.rch{position:relative;width:100%;height:100vh;min-height:900px;overflow:hidden;background:var(--base);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.rch{position:relative;width:100%;height:100vh;min-height:900px;overflow:hidden;background:var(--base);color:var(--ink);font-family:var(--font-vazirmatn),sans-serif;-webkit-font-smoothing:antialiased;direction:rtl}
 .rch a{color:inherit;text-decoration:none}
 .rch .bg{position:absolute;inset:0;overflow:hidden;background:var(--base)}
 .rch .bg i{position:absolute;border-radius:50%;filter:blur(80px);opacity:.18;will-change:transform}
@@ -55,7 +54,7 @@ const CSS = `
 .rch .hero{position:absolute;z-index:6;left:0;right:0;top:92px;text-align:center}
 .rch .kick{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
 .rch .kick i{width:6px;height:6px;border-radius:50%;background:var(--route);box-shadow:0 0 0 4px rgba(var(--ac),.16)}
-.rch h1{margin:18px 0 0;font-family:"Source Serif 4",ui-serif,Georgia,serif;font-size:88px;line-height:1.05;letter-spacing:-2.6px;font-weight:400}
+.rch h1{margin:18px 0 0;font-family:var(--font-vazirmatn),sans-serif;font-size:clamp(48px,6.2vw,80px);line-height:1.35;letter-spacing:0;font-weight:700}
 .rch h1 .w{display:inline-block}
 .rch h1 em{font-style:italic;color:var(--route)}
 .rch .ph{position:relative;white-space:nowrap}
@@ -92,8 +91,8 @@ const CSS = `
 .rch .tg.caution{color:#7a5a12;background:#fbf3db}
 .rch .tg.route{color:rgb(28,107,58);background:rgb(219,237,219)}
 .rch .tg.plain{color:rgb(75,74,71);background:rgb(239,239,237)}
-@media(max-width:800px){.rch{height:100svh;min-height:760px}.rch .nav .in{padding:0 20px}.rch .links{display:none}.rch .hero{top:104px;padding:0 20px}.rch h1{font-size:clamp(52px,9vw,72px);letter-spacing:-1.8px}.rch .lead{max-width:640px;font-size:16px}.rch .beacon{top:454px}.rch .compose{top:528px}.rch .crowd{top:570px;height:320px}.rch .ctas{flex-wrap:wrap}}
-@media(max-width:480px){.rch{min-height:720px}.rch .nav{height:64px}.rch .nav .in{padding:0 16px}.rch .brand{font-size:18px}.rch .acts{gap:2px}.rch .acts .btn{height:36px;padding:0 10px;font-size:13px}.rch .acts .ghost{display:none}.rch .hero{top:106px;padding:0 16px}.rch .kick{font-size:10px}.rch h1{font-size:clamp(44px,12vw,58px);letter-spacing:-1.4px}.rch .lead{margin-top:16px;font-size:14px;line-height:1.5}.rch .ctas{margin-top:20px;gap:8px}.rch .ctas .btn{height:42px;padding:0 13px;font-size:13px}.rch .beacon{top:520px;width:52px;height:52px;margin-left:-26px}.rch .btile{border-radius:16px}.rch .compose{top:584px}.rch .crowd{top:620px;height:300px}.rch .tip .tbox{max-width:calc(100vw - 24px);font-size:11px}}
+@media(max-width:800px){.rch{height:100svh;min-height:760px}.rch .nav .in{padding:0 20px}.rch .links{display:none}.rch .hero{top:104px;padding:0 20px}.rch h1{font-size:clamp(44px,8vw,68px);line-height:1.4;letter-spacing:0}.rch .lead{max-width:640px;font-size:16px}.rch .beacon{top:454px}.rch .compose{top:528px}.rch .crowd{top:570px;height:320px}.rch .ctas{flex-wrap:wrap}}
+@media(max-width:480px){.rch{min-height:720px}.rch .nav{height:64px}.rch .nav .in{padding:0 16px}.rch .brand{font-size:18px}.rch .acts{gap:2px}.rch .acts .btn{height:36px;padding:0 10px;font-size:13px}.rch .acts .ghost{display:none}.rch .hero{top:106px;padding:0 16px}.rch .kick{font-size:10px}.rch h1{font-size:clamp(36px,10vw,48px);line-height:1.45;letter-spacing:0}.rch .lead{margin-top:16px;font-size:14px;line-height:1.5}.rch .ctas{margin-top:20px;gap:8px}.rch .ctas .btn{height:42px;padding:0 13px;font-size:13px}.rch .beacon{top:520px;width:52px;height:52px;margin-left:-26px}.rch .btile{border-radius:16px}.rch .compose{top:584px}.rch .crowd{top:620px;height:300px}.rch .tip .tbox{max-width:calc(100vw - 24px);font-size:11px}}
 @media (prefers-reduced-motion:reduce){.rch *{animation:none!important;transition:none!important}}
 `;
 
@@ -134,13 +133,19 @@ export function ColdEmailCrowdHero({ brand = "Reachable", data = DEFAULT_DATA, c
       p.dir = rnd() < 0.5 ? 1 : -1; p.speed = 108 / (12 + rnd() * 26); p.x = anywhere ? -4 + rnd() * 108 : p.dir > 0 ? -10 : 110;
       p.v = 1; p.state = "walk"; p.reached = false; p.ph = rnd() * 6.283; p.f = 1.5 + p.speed * 0.22; p.bob = 0; p.px = (p.x / 100) * W;
       p.el.className = "pw"; p.el.style.cssText = `top:${p.t.toFixed(2)}%;width:${p.w.toFixed(1)}px;height:${p.h.toFixed(1)}px;z-index:${p.t | 0}`;
-      p.img.src = PEEPS[(rnd() * PEEPS.length) | 0]; p.img.style.filter = fade(p); p.img.style.transform = `scaleX(${p.dir})`;
+      p.img.style.filter = fade(p); p.img.style.transform = `scaleX(${p.dir})`;
     }
-    for (let i = 0; i < 42; i++) {
+    const peepOrder = [...PEEPS];
+    for (let i = peepOrder.length - 1; i > 0; i--) {
+      const j = (rnd() * (i + 1)) | 0;
+      [peepOrder[i], peepOrder[j]] = [peepOrder[j], peepOrder[i]];
+    }
+    for (let i = 0; i < peepOrder.length; i++) {
       const el = document.createElement("div");
       el.innerHTML = '<div class="pe"><div class="hp"><img alt="" draggable="false" decoding="async"><i class="ok"><svg viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></div></div>';
       crowd.appendChild(el);
       const p = { el, pe: el.firstChild as HTMLElement, hp: el.firstChild!.firstChild as HTMLElement, img: el.querySelector("img")! };
+      p.img.src = peepOrder[i];
       place(p, true); P.push(p);
     }
     const head = (p: any) => [p.px, TOP + (BH * p.t) / 100 - p.h / 2 + p.h * 0.3 + p.bob];
@@ -283,14 +288,14 @@ export function ColdEmailCrowdHero({ brand = "Reachable", data = DEFAULT_DATA, c
       </div>
       <header className="nav"><div className="in">
         <a className="brand" href="#"><img src={LOGO} alt="" />{brand}</a>
-        <nav className="links"><a href="#">Signals</a><a href="#">Tables</a><a href="#">Campaigns</a><a href="#">Inbox</a><a href="#">Free tools</a><a href="#">Pricing</a></nav>
-        <div className="acts"><a className="btn ghost" href="#">Sign in</a><a className="btn pri" href="#">Start free</a></div>
+        <nav className="links" aria-label="ناوبری اصلی"><a href="#">سیگنال‌ها</a><a href="#">فهرست‌ها</a><a href="#">کمپین‌ها</a><a href="#">صندوق ورودی</a><a href="#">ابزارهای رایگان</a><a href="#">قیمت‌گذاری</a></nav>
+        <div className="acts"><a className="btn ghost" href="#">ورود</a><a className="btn pri" href="#">رایگان شروع کنید</a></div>
       </div></header>
       <main className="hero">
-        <span className="kick"><i />Signal-led outbound</span>
-        <h1><span className="ph p1"><span className="w">Cold</span> <span className="w">emails</span></span> <span className="w">that</span> <span className="ph p2"><em><span className="w">get</span> <span className="w">replies.</span></em></span></h1>
-        <p className="lead">{brand} watches for buying signals, researches every account, writes a first line that cites the trigger, and runs the sequence from your own inboxes. One workspace instead of five tools.</p>
-        <div className="ctas"><a className="btn pri" href="#">Start free — 14 days, 300 credits</a><a className="btn" href="#">See how it works</a></div>
+        <span className="kick"><i />فروش هوشمند با سیگنال‌های خرید</span>
+        <h1><span className="ph p1"><span className="w">ایمیل‌هایی</span> <span className="w">هدفمند</span></span> <span className="w">که</span> <span className="ph p2"><em><span className="w">پاسخ</span> <span className="w">می‌گیرند</span></em></span></h1>
+        <p className="lead">{brand} سیگنال‌های خرید را پیدا می‌کند، هر کسب‌وکار را می‌شناسد، شروعی مرتبط برای پیام می‌نویسد و کمپین را از صندوق‌های ورودی خودتان اجرا می‌کند؛ همه‌چیز در یک فضای کاری، به‌جای پنج ابزار جداگانه.</p>
+        <div className="ctas"><a className="btn pri" href="#">شروع رایگان — ۱۴ روز، ۳۰۰ اعتبار</a><a className="btn" href="#">ببینید چطور کار می‌کند</a></div>
       </main>
       <div className="crowd" aria-hidden="true" />
       <canvas className="fx" aria-hidden="true" />
