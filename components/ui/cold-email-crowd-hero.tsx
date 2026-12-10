@@ -10,7 +10,7 @@ import { animate, stagger } from "motion";
 const ASSET = (id: string) => `https://wbarljqnwyapytycfglm.supabase.co/storage/v1/object/public/canvas_assets/c5b084d7-d978-4942-8775-19c92226e9c1/${id}.svg`;
 const LOGO = ASSET("7be04170-e14f-416c-860b-0a96c13fb164");
 const MARK = ASSET("409b2de1-6b00-4a67-bb3c-1c822ec6ce82");
-const PEEPS = Array.from({ length: 20 }, (_, index) => `/characters/iranian-${String(index + 1).padStart(2, "0")}.png`);
+const PEEPS = Array.from({ length: 20 }, (_, index) => `/characters/iranian-${String(index + 1).padStart(2, "0")}.webp`);
 
 export type Reach = { tag: string; tc: "caution" | "route" | "plain"; signal: string; lab: string; line: string; rtag: string; rc: "caution" | "route" | "plain"; reply: string };
 
@@ -133,13 +133,19 @@ export function ColdEmailCrowdHero({ brand = "Reachable", data = DEFAULT_DATA, c
       p.dir = rnd() < 0.5 ? 1 : -1; p.speed = 108 / (12 + rnd() * 26); p.x = anywhere ? -4 + rnd() * 108 : p.dir > 0 ? -10 : 110;
       p.v = 1; p.state = "walk"; p.reached = false; p.ph = rnd() * 6.283; p.f = 1.5 + p.speed * 0.22; p.bob = 0; p.px = (p.x / 100) * W;
       p.el.className = "pw"; p.el.style.cssText = `top:${p.t.toFixed(2)}%;width:${p.w.toFixed(1)}px;height:${p.h.toFixed(1)}px;z-index:${p.t | 0}`;
-      p.img.src = PEEPS[(rnd() * PEEPS.length) | 0]; p.img.style.filter = fade(p); p.img.style.transform = `scaleX(${p.dir})`;
+      p.img.style.filter = fade(p); p.img.style.transform = `scaleX(${p.dir})`;
     }
-    for (let i = 0; i < 42; i++) {
+    const peepOrder = [...PEEPS];
+    for (let i = peepOrder.length - 1; i > 0; i--) {
+      const j = (rnd() * (i + 1)) | 0;
+      [peepOrder[i], peepOrder[j]] = [peepOrder[j], peepOrder[i]];
+    }
+    for (let i = 0; i < peepOrder.length; i++) {
       const el = document.createElement("div");
       el.innerHTML = '<div class="pe"><div class="hp"><img alt="" draggable="false" decoding="async"><i class="ok"><svg viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></div></div>';
       crowd.appendChild(el);
       const p = { el, pe: el.firstChild as HTMLElement, hp: el.firstChild!.firstChild as HTMLElement, img: el.querySelector("img")! };
+      p.img.src = peepOrder[i];
       place(p, true); P.push(p);
     }
     const head = (p: any) => [p.px, TOP + (BH * p.t) / 100 - p.h / 2 + p.h * 0.3 + p.bob];
